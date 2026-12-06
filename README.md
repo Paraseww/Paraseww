@@ -12,3 +12,9 @@
   <a href="https://github.com/Paraseww/Tailor"><img src="assets/project-tailor.svg" alt="Tailor: bespoke tailoring e-commerce. Spring Boot, Java, cloud media." width="49%"></a>
   <a href="https://github.com/Paraseww/Crafty-Tote-Store"><img src="assets/project-crafty-tote.svg" alt="Crafty Tote Store: custom tote bag designer and store. C#, WinForms, SQLite." width="49%"></a>
 </p>
+
+<p align="center">
+  <a href="https://www.linkedin.com/in/parami-sewwandi-82970b209/"><img src="assets/contact-linkedin.svg" alt="LinkedIn" width="200"></a>
+  &nbsp;
+  <a href="mailto:paraseww.dev@gmail.com"><img src="assets/contact-email.svg" alt="Email: paraseww.dev@gmail.com" width="200"></a>
+</p>
