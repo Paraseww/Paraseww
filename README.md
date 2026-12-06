@@ -14,6 +14,10 @@
 </p>
 
 <p align="center">
+  <img src="https://raw.githubusercontent.com/Paraseww/Paraseww/output/contrib-sky.svg" alt="Contribution graph drawn as a night sky: each day is a star, brighter for more contributions, lit up by a passing comet." width="100%">
+</p>
+
+<p align="center">
   <a href="https://www.linkedin.com/in/parami-sewwandi-82970b209/"><img src="assets/contact-linkedin.svg" alt="LinkedIn" width="200"></a>
   &nbsp;
   <a href="mailto:paraseww.dev@gmail.com"><img src="assets/contact-email.svg" alt="Email: paraseww.dev@gmail.com" width="200"></a>
