@@ -5,3 +5,10 @@
 <p align="center">
   <img src="assets/tech.svg" alt="Tech stack. Languages: Python, Java, TypeScript, C#. Frontend: React, Next.js, Tailwind CSS. Backend: Node.js, Express, Spring Boot, Socket.io. Mobile and data: Flutter, Firebase, MongoDB. Cloud and DevOps: AWS, GCP, Docker, Git, Linux." width="100%">
 </p>
+
+<p align="center">
+  <a href="https://github.com/Paraseww/Prior"><img src="assets/project-prior.svg" alt="Prior: Eisenhower Matrix task planner. Python, offline-first desktop." width="49%"></a>
+  <a href="https://github.com/Paraseww/Gatherly-App"><img src="assets/project-gatherly.svg" alt="Gatherly: AI campus event discovery app. Flutter, Firebase, Gemini." width="49%"></a>
+  <a href="https://github.com/Paraseww/Tailor"><img src="assets/project-tailor.svg" alt="Tailor: bespoke tailoring e-commerce. Spring Boot, Java, cloud media." width="49%"></a>
+  <a href="https://github.com/Paraseww/Crafty-Tote-Store"><img src="assets/project-crafty-tote.svg" alt="Crafty Tote Store: custom tote bag designer and store. C#, WinForms, SQLite." width="49%"></a>
+</p>
