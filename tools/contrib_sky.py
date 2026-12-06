@@ -8,6 +8,8 @@ usage: python graph.py MODE CONTRIB.json OUT.svg
 import json, math, os, random, sys
 from html import escape
 from PIL import Image, ImageDraw, ImageFont
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import textpath  # noqa: E402
 
 FONT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts", "Silkscreen-Regular.ttf")
 
@@ -135,7 +137,7 @@ for c, w in enumerate(weeks):
     m = w["contributionDays"][0]["date"][5:7]
     if m != last and c < len(weeks) - 2:
         name = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][int(m) - 1]
-        months.append(dot_path(name.upper(), pos(c, 0)[0] - 3, PADY - 19))
+        months.append(textpath.path(name, 12, pos(c, 0)[0] - 3, PADY - 14))
         last = m
 
 # Stats: total, current streak, longest streak (counted over the calendar's days, oldest first).
@@ -189,10 +191,8 @@ else:
     row.append(f'<path stroke="{ICE_LO}" stroke-opacity=".25" stroke-width="1" d="M40 {GRAPH_H}H{W - 40}"/>')
     for i, (num, label) in enumerate(stats):
         cx = W * (i + 0.5) / len(stats)
-        row.append(f'<path filter="url(#glow)" stroke="url(#ice)" stroke-width="1.76" stroke-linecap="round" fill="none" '
-                   f'd="{dot_text(num, cx, GRAPH_H + 32, 16)}"/>')
-        row.append(f'<path stroke="{ICE_LO}" stroke-width="1.76" stroke-linecap="round" fill="none" '
-                   f'd="{dot_text(label.upper(), cx, GRAPH_H + 62, 8)}"/>')
+        row.append(f'<path filter="url(#glow)" fill="url(#ice)" d="{textpath.path(num, 30, cx, GRAPH_H + 44, textpath.BOLD, "c")}"/>')
+        row.append(f'<path fill="{ICE_LO}" d="{textpath.path(label.capitalize(), 14, cx, GRAPH_H + 70, anchor="c", spacing=0.04)}"/>')
         if i:
             row.append(f'<path stroke="{ICE_LO}" stroke-opacity=".25" stroke-width="1" d="M{W * i / len(stats):.0f} {GRAPH_H + 18}V{GRAPH_H + 74}"/>')
 if STYLE == "trail" and current:
@@ -221,7 +221,7 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{
 </defs>
 <style>{"".join(css)}</style>
 <rect width="{W}" height="{H}" rx="8" fill="url(#sky)"/>
-<path stroke="{ICE_LO}" stroke-opacity=".75" stroke-width="1.76" stroke-linecap="round" fill="none" d="{"".join(months)}"/>
+<path fill="{ICE_LO}" d="{"".join(months)}"/>
 {chr(10).join(body)}
 </svg>
 '''
