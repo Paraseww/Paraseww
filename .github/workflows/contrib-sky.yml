@@ -23,7 +23,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - run: pip install "pillow>=10.1"
+      - run: pip install "pillow>=10.1" "fonttools>=4.40"
 
       - name: Fetch the last year of contributions
         env:
