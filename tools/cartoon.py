@@ -3,7 +3,12 @@ import random
 
 import textpath as tp
 
+import os
+
 TITAN = "TitanOne-Regular.ttf"
+# Heading style: "sticker" (chunky outlined) or "plain" (clean text, no outline or shadow).
+HEADING = os.environ.get("HEADING", "plain")
+HEADING_FONT = os.environ.get("HEADING_FONT", "SpaceGrotesk-700.ttf")
 INK = "#1b2440"                       # outline colour for every cartoon shape
 CREAM, PINK, BLUE, MINT, PEACH, LILAC = "#fff6d8", "#ffd1dc", "#cfe8ff", "#c8f5e4", "#ffd59e", "#bdb3ff"
 TEXT, TEXT_SOFT = "#f4f1ff", "#e9e3ff"
@@ -106,6 +111,10 @@ def comet(scale=1.0):
 
 def sticker(text, size, x, y, anchor="c", fill="url(#cream)", font=TITAN):
     """Chunky sticker text: drop shadow, ink outline, coloured fill."""
+    if HEADING == "plain":
+        f = HEADING_FONT
+        d = tp.path(text, size, x, y, f, anchor, 0.0)
+        return f'<path d="{d}" fill="{fill}"/>'
     d = tp.path(text, size, x, y, font, anchor, 0.01)
     sw = max(size * 0.14, 4)
     return (f'<path d="{d}" fill="{INK}" stroke="{INK}" stroke-width="{sw:.1f}" stroke-linejoin="round" transform="translate(0 {size * .08:.1f})"/>'

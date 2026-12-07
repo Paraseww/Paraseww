@@ -38,31 +38,29 @@ def write(name, content):
     print(name, f"{len(content) // 1024} KB")
 
 
-# Banner -------------------------------------------------------------------------
-W, H = 1000, 320
+# Banner: kept simple and compact; one ringed planet, one moon, a few sparkles ---------
+W, H = 1000, 230
 SLOT = 4.2
 T = SLOT * len(ROLES)
-roles, css = [], [ROCKET_CSS, ".float{animation:bob 5s ease-in-out infinite}"]
+roles, css = [], [".float{animation:bob 5s ease-in-out infinite}@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -6px}}"]
 for i, role in enumerate(ROLES):
-    rw = tp.width(role, 24, spacing=0.03)
-    roles.append(f'<g class="r{i}"><path fill="{BLUE}" d="{tp.path(role, 24, W / 2, 212, anchor="c", spacing=0.03)}"/>'
-                 f'{sparkle(W / 2 + rw / 2 + 18, 203, 7, PEACH)}</g>')
+    rw = tp.width(role, 21, spacing=0.03)
+    roles.append(f'<g class="r{i}"><path fill="{BLUE}" d="{tp.path(role, 21, W / 2, 134, anchor="c", spacing=0.03)}"/>'
+                 f'{sparkle(W / 2 + rw / 2 + 16, 126, 6, PEACH)}</g>')
     css.append(f".r{i}{{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop {T:.1f}s ease-out {i * SLOT:.1f}s infinite}}")
 p = SLOT / T * 100
 css.append(f"@keyframes pop{{0%{{opacity:0;transform:scale(.6)}}{p * .08:.2f}%{{opacity:1;transform:scale(1.08)}}{p * .14:.2f}%{{transform:scale(1)}}"
            f"{p * .85:.2f}%{{opacity:1;transform:scale(1)}}{p * .97:.2f}%,100%{{opacity:0;transform:scale(1)}}}}")
-nw = tp.width(NAME, 58, "TitanOne-Regular.ttf", 0.01)
-banner = (f'<rect width="{W}" height="{H}" rx="22" fill="url(#sky)"/>'
-          f'<path d="M0 {H - 60}Q{W * .25} {H - 100} {W * .5} {H - 70}T{W} {H - 80}V{H - 22}Q{W} {H} {W - 22} {H}H22Q0 {H} 0 {H - 22}Z" fill="#5a4ea3" opacity=".55"/>'
-          + sky_dots(W, H, 60, 1) + sky_sparkles(W, H, 24, 2, avoid=[(190, 60, 810, 280)])
-          + f'<g class="float">{planet(110, 210, 52, "#b9a7ff", "#8e7be6", "#e6deff", "ring", uid="bp1")}</g>'
-          + planet(880, 95, 34, "#ffd6a5", "#f2b77a", "#fff1dc", "craters", face=False, uid="bp2")
-          + planet(905, 245, 22, "#9ff0d1", "#6fd6b0", "#e2fff4", "land", face=False, uid="bp3")
-          + rocket(800, 210, .9)
-          + sticker(NAME, 58, W / 2, 128) + sparkle(W / 2 + nw / 2 + 22, 72, 11, PEACH, "tw1")
+from cartoon import HEADING, HEADING_FONT  # noqa: E402
+NAME_FONT = HEADING_FONT if HEADING == "plain" else "TitanOne-Regular.ttf"
+banner = (f'<rect width="{W}" height="{H}" rx="20" fill="url(#sky)"/>'
+          + sky_dots(W, H, 35, 1) + sky_sparkles(W, H, 10, 2, avoid=[(170, 20, 830, 215)])
+          + f'<g class="float">{planet(105, 135, 38, "#b9a7ff", "#8e7be6", "#e6deff", "ring", uid="bp1")}</g>'
+          + planet(900, 85, 26, "#ffd6a5", "#f2b77a", "#fff1dc", "craters", face=False, uid="bp2")
+          + sticker(NAME, 48, W / 2, 88)
           + "".join(roles)
-          + f'<path fill="{TEXT_SOFT}" d="{tp.path(INTRO[0], 16, W / 2, 246, anchor="c")}"/>'
-          + f'<path fill="{TEXT_SOFT}" opacity=".85" d="{tp.path(INTRO[1], 15, W / 2, 270, anchor="c")}"/>')
+          + f'<path fill="{TEXT_SOFT}" d="{tp.path(INTRO[0], 15, W / 2, 170, anchor="c")}"/>'
+          + f'<path fill="{TEXT_SOFT}" opacity=".85" d="{tp.path(INTRO[1], 14, W / 2, 193, anchor="c")}"/>')
 write("banner.svg", svg(W, H, banner, "".join(css), f"{NAME}. {', '.join(ROLES)}. {' '.join(INTRO)}"))
 
 # Tech galaxy ----------------------------------------------------------------------
@@ -83,10 +81,12 @@ write("tech.svg", svg(W, H, "".join(body), title=f"My tech galaxy. {summary}"))
 for i, (slug, name, line, (base, shade, light), kind) in enumerate(PROJECTS):
     for theme, sub in (("dark", "#c9c2f5"), ("light", "#4b3f8f")):
         PW, PH = 250, 230
-        nd = tp.path(name, 22, PW / 2, 192, "TitanOne-Regular.ttf", "c", 0.01)
-        b = (f'<g class="fl">{planet(PW / 2, 95, 50, base, shade, light, kind, uid=f"pp{i}")}</g>'
-             f'<path d="{nd}" fill="{INK}" stroke="{INK}" stroke-width="5" stroke-linejoin="round" transform="translate(0 2)"/>'
-             f'<path d="{nd}" fill="none" stroke="{INK}" stroke-width="5" stroke-linejoin="round"/><path d="{nd}" fill="{base}"/>'
+        nd = tp.path(name, 22, PW / 2, 192, NAME_FONT, "c", 0.01)
+        title_col = {"dark": base, "light": shade}[theme]
+        name_svg = (f'<path d="{nd}" fill="{title_col}"/>' if HEADING == "plain" else
+                    f'<path d="{nd}" fill="{INK}" stroke="{INK}" stroke-width="5" stroke-linejoin="round" transform="translate(0 2)"/>'
+                    f'<path d="{nd}" fill="none" stroke="{INK}" stroke-width="5" stroke-linejoin="round"/><path d="{nd}" fill="{base}"/>')
+        b = (f'<g class="fl">{planet(PW / 2, 95, 50, base, shade, light, kind, uid=f"pp{i}")}</g>{name_svg}'
              f'<path fill="{sub}" d="{tp.path(line, 14, PW / 2, 214, anchor="c")}"/>')
         c = f".fl{{animation:bob {3.2 + i * .4:.1f}s ease-in-out {i * .3:.1f}s infinite}}@keyframes bob{{0%,100%{{translate:0 0}}50%{{translate:0 -8px}}}}"
         write(f"planet-{slug}-{theme}.svg", svg(PW, PH, b, c, f"{name}: {line}"))
@@ -96,5 +96,5 @@ for label, col in (("LinkedIn", MINT), ("Email", PEACH)):
     CW, CH = 196, 72
     b = (f'<rect x="3" y="9" width="190" height="58" rx="29" fill="{INK}"/>'
          f'<rect x="3" y="3" width="190" height="58" rx="29" fill="{col}" stroke="{INK}" stroke-width="4"/>'
-         f'<path fill="{INK}" d="{tp.path(label, 24, CW / 2, 41, "TitanOne-Regular.ttf", "c")}"/>')
+         f'<path fill="{INK}" d="{tp.path(label, 22 if HEADING == "plain" else 24, CW / 2, 41, NAME_FONT, "c")}"/>')
     write(f"contact-{label.lower()}.svg", svg(CW, CH, b, title=label))
