@@ -128,5 +128,13 @@ def svg(w, h, body, css="", title="", extra_defs=""):
             f"<defs>{DEFS}{extra_defs}</defs><style>{TWINKLE}{css}</style>{body}</svg>\n")
 
 
-def panel_bg(w, h, seed):
-    return f'<rect x="2" y="2" width="{w - 4}" height="{h - 4}" rx="22" fill="url(#sky)" stroke="{INK}" stroke-width="4"/>{sky_dots(w, h, 40, seed)}'
+# Sections have no background, so pastel colours swap for deeper ones on GitHub's light theme.
+LIGHT = {TEXT: "#3a3f5c", CREAM: "#946200", PINK: "#c2406a", BLUE: "#2f6fb5", MINT: "#12805c", PEACH: "#b8590a",
+         LILAC: "#6256b5", "#8f86d6": "#8f86d6", "url(#cream)": "#2a2a6e"}
+
+
+def themed(body, theme):
+    if theme == "light":
+        for a, b in LIGHT.items():
+            body = body.replace(f'"{a}"', f'"{b}"')
+    return body

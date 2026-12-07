@@ -6,7 +6,10 @@
 </p>
 
 <p align="center">
-  <img src="assets/tech.svg" alt="My tech galaxy. Languages: Python, Java, TypeScript, C#. Frontend: React, Next.js, Tailwind CSS. Backend: Node.js, Express, Spring Boot, Socket.io. Mobile and data: Flutter, Firebase, MongoDB. Cloud and DevOps: AWS, GCP, Docker, Git, Linux." width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/tech-dark.svg">
+    <img src="assets/tech-light.svg" alt="My tech galaxy. Languages: Python, Java, TypeScript, C#. Frontend: React, Next.js, Tailwind CSS. Backend: Node.js, Express, Spring Boot, Socket.io. Mobile and data: Flutter, Firebase, MongoDB. Cloud and DevOps: AWS, GCP, Docker, Git, Linux." width="100%">
+  </picture>
 </p>
 
 <p align="center">
@@ -17,7 +20,10 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Paraseww/Paraseww/output/contrib-sky.svg" alt="Contribution sky: each day is a sparkle, lit up by a passing cartoon comet, with total contributions, current streak and longest streak." width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Paraseww/Paraseww/output/contrib-sky.svg">
+    <img src="https://raw.githubusercontent.com/Paraseww/Paraseww/output/contrib-sky-light.svg" alt="Contribution sky: each day is a sparkle, lit up by a passing cartoon comet, with total contributions, current streak and longest streak." width="100%">
+  </picture>
 </p>
 
 <p align="center">

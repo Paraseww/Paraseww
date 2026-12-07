@@ -8,7 +8,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import textpath as tp  # noqa: E402
-from cartoon import (BLUE, CREAM, INK, LILAC, MINT, PEACH, PINK, ROCKET_CSS, TEXT, TEXT_SOFT, comet, panel_bg,  # noqa: E402,F401
+from cartoon import (BLUE, CREAM, INK, LILAC, MINT, PEACH, PINK, ROCKET_CSS, TEXT, TEXT_SOFT, comet, themed,  # noqa: E402,F401
                      planet, rocket, sky_dots, sky_sparkles, sparkle, sticker, svg)
 
 ASSETS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets")
@@ -71,7 +71,7 @@ for theme, th in BANNER_THEMES.items():
 
 # Tech galaxy ----------------------------------------------------------------------
 H = 340
-body = [panel_bg(W, H, 3), sticker("My Tech Galaxy", 30, 40, 52, "l")]
+body = [sky_dots(W, H, 25, 3), sticker("My Tech Galaxy", 30, 40, 52, "l")]
 for gi, (group, col, stars, links) in enumerate(TECH):
     for a, b in links:
         body.append(f'<path d="M{stars[a][1]} {stars[a][2]}L{stars[b][1]} {stars[b][2]}" stroke="{BLUE}" stroke-opacity=".45" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>')
@@ -81,7 +81,8 @@ for gi, (group, col, stars, links) in enumerate(TECH):
     xs = [s[1] for s in stars]
     body.append(f'<path fill="{col}" d="{tp.path(group, 14, (min(xs) + max(xs)) / 2 + 40, 318, tp.BOLD, "c")}"/>')
 summary = "; ".join(f"{g}: " + ", ".join(t for t, _, _ in s) for g, _, s, _ in TECH)
-write("tech.svg", svg(W, H, "".join(body), title=f"My tech galaxy. {summary}"))
+for theme in ("dark", "light"):
+    write(f"tech-{theme}.svg", svg(W, H, themed("".join(body), theme), title=f"My tech galaxy. {summary}"))
 
 # Planets take turns: an 8 second loop, each acting in its own 2 second slot. Everyone blinks.
 PLANET_LIFE = (".eye{{transform-box:fill-box;transform-origin:center;animation:blink 4s linear {blink}s infinite}}"

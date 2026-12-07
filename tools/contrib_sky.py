@@ -11,7 +11,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import textpath as tp  # noqa: E402
-from cartoon import BLUE, CREAM, LILAC, MINT, PEACH, PINK, TEXT, comet, panel_bg, sparkle, sticker, svg  # noqa: E402
+from cartoon import BLUE, CREAM, LILAC, MINT, PEACH, PINK, TEXT, comet, sky_dots, sparkle, sticker, svg, themed  # noqa: E402
 
 _, SRC, OUT = sys.argv[1:4]
 cal = json.load(open(SRC))["data"]["user"]["contributionsCollection"]["contributionCalendar"]
@@ -41,7 +41,7 @@ level = lambda n: 0 if n == 0 else 1 + sum(n > t for t in q)  # noqa: E731
 W, H = 1000, 350
 CELL, X0, Y0 = 17.4, 39, 108
 T, SWEEP = 14.0, 7.0                     # loop length; time for the comet to cross
-css, body = [], [panel_bg(W, H, 5), sticker("Contribution Sky", 30, 40, 52, "l")]
+css, body = [], [sky_dots(W, H, 25, 5), sticker("Contribution Sky", 30, 40, 52, "l")]
 
 last = None
 for c, w in enumerate(weeks):
@@ -71,7 +71,7 @@ for c, items in weekly.items():
 # The comet rides a gentle arc over the grid.
 ym = Y0 + CELL * 3
 xs, xe = X0 - 80, X0 + CELL * len(weeks) + 80
-body.append(f'<g class="comet">{comet(1.25)}</g>')
+COMET = f'<g class="comet">{comet(1.25)}</g>'    # keeps its pastel colours in both themes
 # Browsers without offset-path support keep the comet hidden rather than parked in a corner.
 css.append(".comet{display:none}")
 css.append(f"@supports (offset-path:path('M0 0')){{.comet{{display:inline;offset-path:path('M{xs} {ym + 30} Q{W / 2} {ym - 50} {xe} {ym + 30}');offset-rotate:auto;animation:fly {T}s linear infinite}}}}"
@@ -84,5 +84,7 @@ for i, (num, label, col) in enumerate([(f"{TOTAL:,}", "contributions", MINT), (s
     body.append(f'<path fill="{TEXT}" d="{tp.path(label, 15, cx, 325, anchor="c")}"/>')
 
 title = f"Contribution sky: {TOTAL} contributions in the last year. Current streak: {current} days. Longest streak: {longest} days."
-open(OUT, "w").write(svg(W, H, "".join(body), "".join(css), title))
-print(OUT, f"{os.path.getsize(OUT) // 1024} KB")
+for theme, out in (("dark", OUT), ("light", OUT.replace(".svg", "-light.svg"))):
+    with open(out, "w") as f:
+        f.write(svg(W, H, themed("".join(body), theme) + COMET, "".join(css), title))
+    print(out, f"{os.path.getsize(out) // 1024} KB")
