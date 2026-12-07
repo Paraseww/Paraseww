@@ -28,19 +28,19 @@ def sparkle(x, y, r, color=CREAM, cls="", extra=""):
     return f'<path{c}{extra} d="{d}" fill="{color}"/>'
 
 
-def sky_dots(w, h, n, seed):
+def sky_dots(w, h, n, seed, color=BLUE):
     rnd = random.Random(seed)
-    return "".join(f'<circle cx="{rnd.uniform(10, w - 10):.0f}" cy="{rnd.uniform(10, h - 10):.0f}" r="1.5" fill="{BLUE}" opacity=".6"/>' for _ in range(n))
+    return "".join(f'<circle cx="{rnd.uniform(10, w - 10):.0f}" cy="{rnd.uniform(10, h - 10):.0f}" r="1.5" fill="{color}" opacity=".6"/>' for _ in range(n))
 
 
-def sky_sparkles(w, h, n, seed, avoid=None):
+def sky_sparkles(w, h, n, seed, avoid=None, colors=(CREAM, BLUE, PINK)):
     """Scattered twinkling sparkles; avoid is a list of (x0, y0, x1, y1) boxes to keep clear."""
     rnd, out = random.Random(seed), []
     while len(out) < n:
         x, y = rnd.uniform(20, w - 20), rnd.uniform(15, h - 15)
         if avoid and any(a <= x <= c and b <= y <= d for a, b, c, d in avoid):
             continue
-        out.append(sparkle(x, y, rnd.choice([3, 4, 6, 8]), rnd.choice([CREAM, BLUE, PINK]), f"tw{len(out) % 3}"))
+        out.append(sparkle(x, y, rnd.choice([3, 4, 6, 8]), rnd.choice(list(colors)), f"tw{len(out) % 3}"))
     return "".join(out)
 
 
@@ -52,7 +52,7 @@ def planet(cx, cy, r, base, shade, light, kind, face=True, uid="p"):
         f'<path d="M{cx - r * 1.75} {cy}A{r * 1.75} {r * .42} 0 0 {sweep} {cx + r * 1.75} {cy}" transform="rotate(-14 {cx} {cy})" '
         f'fill="none" stroke="{col}" stroke-width="{w}"/>' for col, w in ((INK, r * .32 + 5), (PEACH, r * .32)))
     if kind == "ring":
-        out.append(ring(1))
+        out.append(f'<g class="ring">{ring(1)}</g>')
     out.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{base}"/><g clip-path="url(#{cid})">')
     if kind == "stripes":
         for dy in (-0.45, -0.05, 0.38):
@@ -67,10 +67,10 @@ def planet(cx, cy, r, base, shade, light, kind, face=True, uid="p"):
     out.append(f'<path d="M{cx - r * .62} {cy - r * .25}A{r * .7} {r * .7} 0 0 1 {cx - r * .2} {cy - r * .66}" stroke="{light}" stroke-width="{r * .12}" stroke-linecap="round" fill="none"/>')
     out.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{INK}" stroke-width="4"/>')
     if kind == "ring":
-        out.append(ring(0))
+        out.append(f'<g class="ring">{ring(0)}</g>')
     if face:
         e = r * .2
-        out.append(f'<circle cx="{cx - e}" cy="{cy - e * .1}" r="{r * .07}" fill="{INK}"/><circle cx="{cx + e}" cy="{cy - e * .1}" r="{r * .07}" fill="{INK}"/>'
+        out.append(f'<g class="eye"><circle cx="{cx - e}" cy="{cy - e * .1}" r="{r * .07}" fill="{INK}"/></g><g class="eye eyer"><circle cx="{cx + e}" cy="{cy - e * .1}" r="{r * .07}" fill="{INK}"/></g>'
                    f'<path d="M{cx - e * .55} {cy + e * .7}Q{cx} {cy + e * 1.3} {cx + e * .55} {cy + e * .7}" stroke="{INK}" stroke-width="3" fill="none" stroke-linecap="round"/>'
                    f'<circle cx="{cx - e * 1.7}" cy="{cy + e * .7}" r="{r * .09}" fill="#ff9fb3" opacity=".8"/><circle cx="{cx + e * 1.7}" cy="{cy + e * .7}" r="{r * .09}" fill="#ff9fb3" opacity=".8"/>')
     return "".join(out)

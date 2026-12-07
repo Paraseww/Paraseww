@@ -53,15 +53,21 @@ css.append(f"@keyframes pop{{0%{{opacity:0;transform:scale(.6)}}{p * .08:.2f}%{{
            f"{p * .85:.2f}%{{opacity:1;transform:scale(1)}}{p * .97:.2f}%,100%{{opacity:0;transform:scale(1)}}}}")
 from cartoon import HEADING, HEADING_FONT  # noqa: E402
 NAME_FONT = HEADING_FONT if HEADING == "plain" else "TitanOne-Regular.ttf"
-banner = (f'<rect width="{W}" height="{H}" rx="20" fill="url(#sky)"/>'
-          + sky_dots(W, H, 35, 1) + sky_sparkles(W, H, 10, 2, avoid=[(170, 20, 830, 215)])
-          + f'<g class="float">{planet(105, 135, 38, "#b9a7ff", "#8e7be6", "#e6deff", "ring", uid="bp1")}</g>'
-          + planet(900, 85, 26, "#ffd6a5", "#f2b77a", "#fff1dc", "craters", face=False, uid="bp2")
-          + sticker(NAME, 48, W / 2, 88)
-          + "".join(roles)
-          + f'<path fill="{TEXT_SOFT}" d="{tp.path(INTRO[0], 15, W / 2, 170, anchor="c")}"/>'
-          + f'<path fill="{TEXT_SOFT}" opacity=".85" d="{tp.path(INTRO[1], 14, W / 2, 193, anchor="c")}"/>')
-write("banner.svg", svg(W, H, banner, "".join(css), f"{NAME}. {', '.join(ROLES)}. {' '.join(INTRO)}"))
+# No background: the banner sits on GitHub's page, so text and sparkle colours follow the theme.
+BANNER_THEMES = {
+    "dark": dict(name="url(#cream)", role=BLUE, intro=TEXT_SOFT, dots=BLUE, sparkles=(CREAM, BLUE, PINK)),
+    "light": dict(name="#2a2a6e", role="#4b3f8f", intro="#4a4f6a", dots="#8f86d6", sparkles=(PEACH, LILAC, "#ff9fb3")),
+}
+for theme, th in BANNER_THEMES.items():
+    roles_t = [r.replace(f'fill="{BLUE}"', f'fill="{th["role"]}"') for r in roles]
+    banner = (sky_dots(W, H, 35, 1, th["dots"]) + sky_sparkles(W, H, 10, 2, avoid=[(170, 20, 830, 215)], colors=th["sparkles"])
+              + f'<g class="float">{planet(105, 135, 38, "#b9a7ff", "#8e7be6", "#e6deff", "ring", uid="bp1")}</g>'
+              + planet(900, 85, 26, "#ffd6a5", "#f2b77a", "#fff1dc", "craters", face=False, uid="bp2")
+              + sticker(NAME, 48, W / 2, 88, fill=th["name"])
+              + "".join(roles_t)
+              + f'<path fill="{th["intro"]}" d="{tp.path(INTRO[0], 15, W / 2, 170, anchor="c")}"/>'
+              + f'<path fill="{th["intro"]}" opacity=".85" d="{tp.path(INTRO[1], 14, W / 2, 193, anchor="c")}"/>')
+    write(f"banner-{theme}.svg", svg(W, H, banner, "".join(css), f"{NAME}. {', '.join(ROLES)}. {' '.join(INTRO)}"))
 
 # Tech galaxy ----------------------------------------------------------------------
 H = 340
@@ -77,6 +83,22 @@ for gi, (group, col, stars, links) in enumerate(TECH):
 summary = "; ".join(f"{g}: " + ", ".join(t for t, _, _ in s) for g, _, s, _ in TECH)
 write("tech.svg", svg(W, H, "".join(body), title=f"My tech galaxy. {summary}"))
 
+# Planets take turns: an 8 second loop, each acting in its own 2 second slot. Everyone blinks.
+PLANET_LIFE = (".eye{{transform-box:fill-box;transform-origin:center;animation:blink 4s linear {blink}s infinite}}"
+               "@keyframes blink{{0%,94%,100%{{transform:scaleY(1)}}97%{{transform:scaleY(.1)}}}}"
+               ".act{{transform-origin:125px 95px;animation:act 8s ease-in-out {delay}s infinite}}"
+               ".pop{{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop 8s ease-out {delay}s infinite}}"
+               "@keyframes pop{{0%,3%{{opacity:0;transform:scale(0)}}8%{{opacity:1;transform:scale(1.2)}}16%{{opacity:1;transform:scale(1)}}22%,100%{{opacity:0;transform:scale(0)}}}}"
+               "@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}")
+WIGGLE = "@keyframes act{0%,24%,100%{transform:rotate(0)}4%,12%{transform:rotate(-10deg)}8%,16%{transform:rotate(10deg)}20%{transform:rotate(-4deg)}}"
+ACTIONS = {
+    "prior": "@keyframes act{0%,24%,100%{transform:none}3%{transform:translateY(5px) scale(1.07,.93)}8%{transform:translateY(-20px) scale(.97,1.04)}13%{transform:translateY(4px) scale(1.05,.95)}18%{transform:translateY(-8px)}}",
+    "gatherly": ".eyer{animation:wink 8s linear 2s infinite}@keyframes wink{0%,4%,16%,100%{transform:scaleY(1)}6%,14%{transform:scaleY(.12)}}"
+                "@keyframes act{0%,22%,100%{transform:rotate(0)}6%,14%{transform:rotate(9deg)}}",
+    "tailor": ".ring{transform-origin:125px 95px;animation:ring 8s ease-in-out 4s infinite}@keyframes ring{0%,24%,100%{transform:rotate(0)}6%{transform:rotate(22deg)}13%{transform:rotate(-12deg)}19%{transform:rotate(6deg)}}",
+    "crafty-tote": WIGGLE,
+}
+
 # Project planets: one image per project (each is its own link), dark and light text.
 for i, (slug, name, line, (base, shade, light), kind) in enumerate(PROJECTS):
     for theme, sub in (("dark", "#c9c2f5"), ("light", "#4b3f8f")):
@@ -86,9 +108,10 @@ for i, (slug, name, line, (base, shade, light), kind) in enumerate(PROJECTS):
         name_svg = (f'<path d="{nd}" fill="{title_col}"/>' if HEADING == "plain" else
                     f'<path d="{nd}" fill="{INK}" stroke="{INK}" stroke-width="5" stroke-linejoin="round" transform="translate(0 2)"/>'
                     f'<path d="{nd}" fill="none" stroke="{INK}" stroke-width="5" stroke-linejoin="round"/><path d="{nd}" fill="{base}"/>')
-        b = (f'<g class="fl">{planet(PW / 2, 95, 50, base, shade, light, kind, uid=f"pp{i}")}</g>{name_svg}'
+        b = (f'<g class="fl"><g class="act">{planet(PW / 2, 95, 50, base, shade, light, kind, uid=f"pp{i}")}</g>{sparkle(PW / 2 + 60, 48, 11, PEACH, "pop")}</g>{name_svg}'
              f'<path fill="{sub}" d="{tp.path(line, 14, PW / 2, 214, anchor="c")}"/>')
         c = f".fl{{animation:bob {3.2 + i * .4:.1f}s ease-in-out {i * .3:.1f}s infinite}}@keyframes bob{{0%,100%{{translate:0 0}}50%{{translate:0 -8px}}}}"
+        c += PLANET_LIFE.format(delay=i * 2, blink=0.7 + i * 0.9) + ACTIONS[slug]
         write(f"planet-{slug}-{theme}.svg", svg(PW, PH, b, c, f"{name}: {line}"))
 
 # Contact stickers -------------------------------------------------------------------

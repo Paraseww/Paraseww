@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Parami Sewwandi. Full-Stack Developer, Mobile App Developer, AI-Powered App Builder, UI/UX Designer, Open Source Contributor, Real-World Problem Solver. If I can imagine it, I can build it. I launch creative products for real-world problems, with quality first and a lot of passion." width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+    <img src="assets/banner-light.svg" alt="Parami Sewwandi. Full-Stack Developer, Mobile App Developer, AI-Powered App Builder, UI/UX Designer, Open Source Contributor, Real-World Problem Solver. If I can imagine it, I can build it. I launch creative products for real-world problems, with quality first and a lot of passion." width="100%">
+  </picture>
 </p>
 
 <p align="center">
@@ -7,10 +10,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Paraseww/Prior"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/planet-prior-dark.svg"><img src="assets/planet-prior-light.svg" alt="Prior: task planner" width="24%"></picture></a>
-  <a href="https://github.com/Paraseww/Gatherly-App"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/planet-gatherly-dark.svg"><img src="assets/planet-gatherly-light.svg" alt="Gatherly: campus events with AI" width="24%"></picture></a>
-  <a href="https://github.com/Paraseww/Tailor"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/planet-tailor-dark.svg"><img src="assets/planet-tailor-light.svg" alt="Tailor: tailoring e-commerce" width="24%"></picture></a>
-  <a href="https://github.com/Paraseww/Crafty-Tote-Store"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/planet-crafty-tote-dark.svg"><img src="assets/planet-crafty-tote-light.svg" alt="Crafty Tote Store: tote bag designer" width="24%"></picture></a>
+  <a href="https://github.com/Paraseww/Prior" title="Open Prior: task planner"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/planet-prior-dark.svg"><img src="assets/planet-prior-light.svg" alt="Prior: task planner" title="Open Prior: task planner" width="24%"></picture></a>
+  <a href="https://github.com/Paraseww/Gatherly-App" title="Open Gatherly: campus events + AI"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/planet-gatherly-dark.svg"><img src="assets/planet-gatherly-light.svg" alt="Gatherly: campus events with AI" title="Open Gatherly: campus events + AI" width="24%"></picture></a>
+  <a href="https://github.com/Paraseww/Tailor" title="Open Tailor: tailoring e-commerce"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/planet-tailor-dark.svg"><img src="assets/planet-tailor-light.svg" alt="Tailor: tailoring e-commerce" title="Open Tailor: tailoring e-commerce" width="24%"></picture></a>
+  <a href="https://github.com/Paraseww/Crafty-Tote-Store" title="Open Crafty Tote: tote bag designer"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/planet-crafty-tote-dark.svg"><img src="assets/planet-crafty-tote-light.svg" alt="Crafty Tote Store: tote bag designer" title="Open Crafty Tote: tote bag designer" width="24%"></picture></a>
 </p>
 
 <p align="center">
