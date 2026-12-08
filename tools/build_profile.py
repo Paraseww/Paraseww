@@ -53,6 +53,7 @@ css.append(f"@keyframes pop{{0%{{opacity:0;transform:scale(.6)}}{p * .08:.2f}%{{
            f"{p * .85:.2f}%{{opacity:1;transform:scale(1)}}{p * .97:.2f}%,100%{{opacity:0;transform:scale(1)}}}}")
 from cartoon import HEADING, HEADING_FONT  # noqa: E402
 NAME_FONT = HEADING_FONT if HEADING == "plain" else "TitanOne-Regular.ttf"
+SIGNATURE_FONT = "WindSong-Medium.ttf"  # the banner name, written as a signature
 # No background: the banner sits on GitHub's page, so text and sparkle colours follow the theme.
 BANNER_THEMES = {
     "dark": dict(name="url(#cream)", role=BLUE, intro=TEXT_SOFT, dots=BLUE, sparkles=(CREAM, BLUE, PINK)),
@@ -63,7 +64,7 @@ for theme, th in BANNER_THEMES.items():
     banner = (sky_dots(W, H, 35, 1, th["dots"]) + sky_sparkles(W, H, 10, 2, avoid=[(170, 20, 830, 215)], colors=th["sparkles"])
               + f'<g class="float">{planet(105, 135, 38, "#b9a7ff", "#8e7be6", "#e6deff", "ring", uid="bp1")}</g>'
               + planet(900, 85, 26, "#ffd6a5", "#f2b77a", "#fff1dc", "craters", face=False, uid="bp2")
-              + sticker(NAME, 48, W / 2, 88, fill=th["name"])
+              + f'<path fill="{th["name"]}" d="{tp.path(NAME, 62, W / 2, 90, SIGNATURE_FONT, "c")}"/>'
               + "".join(roles_t)
               + f'<path fill="{th["intro"]}" d="{tp.path(INTRO[0], 15, W / 2, 170, anchor="c")}"/>'
               + f'<path fill="{th["intro"]}" opacity=".85" d="{tp.path(INTRO[1], 14, W / 2, 193, anchor="c")}"/>')
