@@ -33,17 +33,6 @@ def sky_dots(w, h, n, seed, color=BLUE):
     return "".join(f'<circle cx="{rnd.uniform(10, w - 10):.0f}" cy="{rnd.uniform(10, h - 10):.0f}" r="1.5" fill="{color}" opacity=".6"/>' for _ in range(n))
 
 
-def sky_sparkles(w, h, n, seed, avoid=None, colors=(CREAM, BLUE, PINK)):
-    """Scattered twinkling sparkles; avoid is a list of (x0, y0, x1, y1) boxes to keep clear."""
-    rnd, out = random.Random(seed), []
-    while len(out) < n:
-        x, y = rnd.uniform(20, w - 20), rnd.uniform(15, h - 15)
-        if avoid and any(a <= x <= c and b <= y <= d for a, b, c, d in avoid):
-            continue
-        out.append(sparkle(x, y, rnd.choice([3, 4, 6, 8]), rnd.choice(list(colors)), f"tw{len(out) % 3}"))
-    return "".join(out)
-
-
 def planet(cx, cy, r, base, shade, light, kind, face=True, uid="p"):
     """Flat cartoon planet with ink outline, shadow, highlight and a surface style: ring, stripes, craters or land."""
     cid = f"{uid}c"

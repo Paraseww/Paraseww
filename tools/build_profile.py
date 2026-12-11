@@ -8,8 +8,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import textpath as tp  # noqa: E402
-from cartoon import (BLUE, CREAM, INK, LILAC, MINT, PEACH, PINK, ROCKET_CSS, TEXT, TEXT_SOFT, comet, themed,  # noqa: E402,F401
-                     planet, rocket, sky_dots, sky_sparkles, sparkle, sticker, svg)
+from cartoon import (BLUE, CREAM, INK, MINT, PEACH, PINK, ROCKET_CSS, TEXT, comet, themed,  # noqa: E402,F401
+                     planet, rocket, sky_dots, sparkle, sticker, svg)
 
 ASSETS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets")
 NAME = "Parami Sewwandi"
@@ -38,36 +38,33 @@ def write(name, content):
     print(name, f"{len(content) // 1024} KB")
 
 
-# Banner: kept simple and compact; one ringed planet, one moon, a few sparkles ---------
+# Banner: the signature, one small moon and a few faint stars --------------------------
 W, H = 1000, 230
 SLOT = 4.2
 T = SLOT * len(ROLES)
-roles, css = [], [".float{animation:bob 5s ease-in-out infinite}@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -6px}}"]
-for i, role in enumerate(ROLES):
-    rw = tp.width(role, 21, spacing=0.03)
-    roles.append(f'<g class="r{i}"><path fill="{BLUE}" d="{tp.path(role, 21, W / 2, 134, anchor="c", spacing=0.03)}"/>'
-                 f'{sparkle(W / 2 + rw / 2 + 16, 126, 6, PEACH)}</g>')
-    css.append(f".r{i}{{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop {T:.1f}s ease-out {i * SLOT:.1f}s infinite}}")
+css = []
+for i in range(len(ROLES)):
+    css.append(f".r{i}{{opacity:0;animation:fade {T:.1f}s ease-in-out {i * SLOT:.1f}s infinite}}")
 p = SLOT / T * 100
-css.append(f"@keyframes pop{{0%{{opacity:0;transform:scale(.6)}}{p * .08:.2f}%{{opacity:1;transform:scale(1.08)}}{p * .14:.2f}%{{transform:scale(1)}}"
-           f"{p * .85:.2f}%{{opacity:1;transform:scale(1)}}{p * .97:.2f}%,100%{{opacity:0;transform:scale(1)}}}}")
+css.append(f"@keyframes fade{{0%{{opacity:0}}{p * .12:.2f}%,{p * .85:.2f}%{{opacity:1}}{p * .97:.2f}%,100%{{opacity:0}}}}")
 from cartoon import HEADING, HEADING_FONT  # noqa: E402
 NAME_FONT = HEADING_FONT if HEADING == "plain" else "TitanOne-Regular.ttf"
 SIGNATURE_FONT = "WindSong-Medium.ttf"  # the banner name, written as a signature
-# No background: the banner sits on GitHub's page, so text and sparkle colours follow the theme.
+STARS = [(60, 70), (135, 165), (190, 38), (250, 205), (770, 30), (850, 210), (955, 155)]  # all clear of the words
+# No background: the banner sits on GitHub's page, so its colours follow the theme.
 BANNER_THEMES = {
-    "dark": dict(name="url(#cream)", role=BLUE, intro=TEXT_SOFT, dots=BLUE, sparkles=(CREAM, BLUE, PINK)),
-    "light": dict(name="#2a2a6e", role="#4b3f8f", intro="#4a4f6a", dots="#8f86d6", sparkles=(PEACH, LILAC, "#ff9fb3")),
+    "dark": dict(name="url(#cream)", role=CREAM, soft="#9198a1", gold="#ffd08a"),
+    "light": dict(name="#2a2a6e", role="#2a2a6e", soft="#59636e", gold="#b57a06"),
 }
 for theme, th in BANNER_THEMES.items():
-    roles_t = [r.replace(f'fill="{BLUE}"', f'fill="{th["role"]}"') for r in roles]
-    banner = (sky_dots(W, H, 35, 1, th["dots"]) + sky_sparkles(W, H, 10, 2, avoid=[(170, 20, 830, 215)], colors=th["sparkles"])
-              + f'<g class="float">{planet(105, 135, 38, "#b9a7ff", "#8e7be6", "#e6deff", "ring", uid="bp1")}</g>'
-              + planet(900, 85, 26, "#ffd6a5", "#f2b77a", "#fff1dc", "craters", face=False, uid="bp2")
+    banner = ("".join(f'<circle cx="{x}" cy="{y}" r="1.6" fill="{th["soft"]}" opacity=".7"/>' for x, y in STARS)
+              + sparkle(110, 100, 8, th["gold"], "tw1")
+              + planet(890, 85, 24, "#ffd6a5", "#f2b77a", "#fff1dc", "craters", face=False, uid="bp2")
               + f'<path fill="{th["name"]}" d="{tp.path(NAME, 62, W / 2, 90, SIGNATURE_FONT, "c")}"/>'
-              + "".join(roles_t)
-              + f'<path fill="{th["intro"]}" d="{tp.path(INTRO[0], 15, W / 2, 170, anchor="c")}"/>'
-              + f'<path fill="{th["intro"]}" opacity=".85" d="{tp.path(INTRO[1], 14, W / 2, 193, anchor="c")}"/>')
+              + "".join(f'<path class="r{i}" fill="{th["role"]}" d="{tp.path(role, 21, W / 2, 134, anchor="c", spacing=0.03)}"/>'
+                        for i, role in enumerate(ROLES))
+              + f'<path fill="{th["soft"]}" d="{tp.path(INTRO[0], 15, W / 2, 170, anchor="c")}"/>'
+              + f'<path fill="{th["soft"]}" d="{tp.path(INTRO[1], 14, W / 2, 193, anchor="c")}"/>')
     write(f"banner-{theme}.svg", svg(W, H, banner, "".join(css), f"{NAME}. {', '.join(ROLES)}. {' '.join(INTRO)}"))
 
 # Tech galaxy ----------------------------------------------------------------------
