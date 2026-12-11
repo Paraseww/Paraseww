@@ -118,8 +118,8 @@ def svg(w, h, body, css="", title="", extra_defs=""):
 
 
 # Sections have no background, so pastel colours swap for deeper ones on GitHub's light theme.
-LIGHT = {TEXT: "#3a3f5c", CREAM: "#946200", PINK: "#c2406a", BLUE: "#2f6fb5", MINT: "#12805c", PEACH: "#b8590a",
-         LILAC: "#6256b5", "#8f86d6": "#8f86d6", "url(#cream)": "#2a2a6e"}
+LIGHT = {TEXT: "#1f2340", CREAM: "#7a5000", PINK: "#a82c56", BLUE: "#1f5a9c", MINT: "#0b6848", PEACH: "#984700",
+         LILAC: "#4f43a0", "#8f86d6": "#8f86d6", "url(#cream)": "#1f1f5c"}
 
 
 def themed(body, theme):

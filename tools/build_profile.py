@@ -31,6 +31,9 @@ PROJECTS = [  # (file, name, short line, planet colours, surface)
     ("crafty-tote", "Crafty Tote", "Tote bag designer", ("#ffb3c7", "#f08aa6", "#ffe3ea"), "craters"),
 ]
 
+# Project names on GitHub's light theme: the planet colours, deep enough to read on white.
+LIGHT_NAMES = {"prior": "#0b6848", "gatherly": "#984700", "tailor": "#4f43a0", "crafty-tote": "#a82c56"}
+
 
 def write(name, content):
     with open(os.path.join(ASSETS, name), "w") as f:
@@ -53,8 +56,8 @@ SIGNATURE_FONT = "WindSong-Medium.ttf"  # the banner name, written as a signatur
 STARS = [(60, 70), (135, 165), (190, 38), (770, 30), (955, 155)]  # all clear of the words
 # No background: the banner sits on GitHub's page, so its colours follow the theme.
 BANNER_THEMES = {
-    "dark": dict(name="url(#cream)", role=LILAC, tagline=TEXT, soft="#c9c2f5", gold=PEACH),
-    "light": dict(name="#2a2a6e", role="#6256b5", tagline="#3a3f5c", soft="#4b3f8f", gold="#b8590a"),
+    "dark": dict(name="url(#cream)", role=LILAC, intro="#ffffff", soft="#c9c2f5", gold=PEACH),
+    "light": dict(name="#1f1f5c", role="#4f43a0", intro="#1f2340", soft="#3a3566", gold="#984700"),
 }
 for theme, th in BANNER_THEMES.items():
     banner = ("".join(f'<circle cx="{x}" cy="{y}" r="1.6" fill="{th["soft"]}" opacity=".7"/>' for x, y in STARS)
@@ -63,8 +66,8 @@ for theme, th in BANNER_THEMES.items():
               + f'<path fill="{th["name"]}" d="{tp.path(NAME, 62, W / 2, 90, SIGNATURE_FONT, "c")}"/>'
               + "".join(f'<path class="r{i}" fill="{th["role"]}" d="{tp.path(role, 21, W / 2, 134, anchor="c", spacing=0.03)}"/>'
                         for i, role in enumerate(ROLES))
-              + f'<path fill="{th["tagline"]}" d="{tp.path(INTRO[0], 17, W / 2, 172, anchor="c")}"/>'
-              + f'<path fill="{th["soft"]}" d="{tp.path(INTRO[1], 14, W / 2, 198, anchor="c")}"/>')
+              + f'<path fill="{th["intro"]}" d="{tp.path(INTRO[0], 17, W / 2, 172, anchor="c")}"/>'
+              + f'<path fill="{th["intro"]}" d="{tp.path(INTRO[1], 14, W / 2, 198, anchor="c")}"/>')
     write(f"banner-{theme}.svg", svg(W, H, banner, "".join(css), f"{NAME}. {', '.join(ROLES)}. {' '.join(INTRO)}"))
 
 # Tech galaxy ----------------------------------------------------------------------
@@ -100,10 +103,10 @@ ACTIONS = {
 
 # Project planets: one image per project (each is its own link), dark and light text.
 for i, (slug, name, line, (base, shade, light), kind) in enumerate(PROJECTS):
-    for theme, sub in (("dark", "#c9c2f5"), ("light", "#4b3f8f")):
+    for theme, sub in (("dark", "#c9c2f5"), ("light", "#3a3566")):
         PW, PH = 250, 230
         nd = tp.path(name, 22, PW / 2, 192, NAME_FONT, "c", 0.01)
-        title_col = {"dark": base, "light": shade}[theme]
+        title_col = {"dark": base, "light": LIGHT_NAMES[slug]}[theme]
         name_svg = (f'<path d="{nd}" fill="{title_col}"/>' if HEADING == "plain" else
                     f'<path d="{nd}" fill="{INK}" stroke="{INK}" stroke-width="5" stroke-linejoin="round" transform="translate(0 2)"/>'
                     f'<path d="{nd}" fill="none" stroke="{INK}" stroke-width="5" stroke-linejoin="round"/><path d="{nd}" fill="{base}"/>')
