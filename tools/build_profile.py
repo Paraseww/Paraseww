@@ -8,7 +8,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import textpath as tp  # noqa: E402
-from cartoon import (BLUE, CREAM, INK, MINT, PEACH, PINK, ROCKET_CSS, TEXT, comet, themed,  # noqa: E402,F401
+from cartoon import (BLUE, CREAM, INK, LILAC, MINT, PEACH, PINK, ROCKET_CSS, TEXT, comet, themed,  # noqa: E402,F401
                      planet, rocket, sky_dots, sparkle, sticker, svg)
 
 ASSETS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets")
@@ -53,8 +53,8 @@ SIGNATURE_FONT = "WindSong-Medium.ttf"  # the banner name, written as a signatur
 STARS = [(60, 70), (135, 165), (190, 38), (770, 30), (955, 155)]  # all clear of the words
 # No background: the banner sits on GitHub's page, so its colours follow the theme.
 BANNER_THEMES = {
-    "dark": dict(name="url(#cream)", role=CREAM, soft="#9198a1", gold="#ffd08a"),
-    "light": dict(name="#2a2a6e", role="#2a2a6e", soft="#59636e", gold="#b57a06"),
+    "dark": dict(name="url(#cream)", role=LILAC, tagline=TEXT, soft="#c9c2f5", gold=PEACH),
+    "light": dict(name="#2a2a6e", role="#6256b5", tagline="#3a3f5c", soft="#4b3f8f", gold="#b8590a"),
 }
 for theme, th in BANNER_THEMES.items():
     banner = ("".join(f'<circle cx="{x}" cy="{y}" r="1.6" fill="{th["soft"]}" opacity=".7"/>' for x, y in STARS)
@@ -63,7 +63,7 @@ for theme, th in BANNER_THEMES.items():
               + f'<path fill="{th["name"]}" d="{tp.path(NAME, 62, W / 2, 90, SIGNATURE_FONT, "c")}"/>'
               + "".join(f'<path class="r{i}" fill="{th["role"]}" d="{tp.path(role, 21, W / 2, 134, anchor="c", spacing=0.03)}"/>'
                         for i, role in enumerate(ROLES))
-              + f'<path fill="{th["role"]}" d="{tp.path(INTRO[0], 17, W / 2, 172, anchor="c")}"/>'
+              + f'<path fill="{th["tagline"]}" d="{tp.path(INTRO[0], 17, W / 2, 172, anchor="c")}"/>'
               + f'<path fill="{th["soft"]}" d="{tp.path(INTRO[1], 14, W / 2, 198, anchor="c")}"/>')
     write(f"banner-{theme}.svg", svg(W, H, banner, "".join(css), f"{NAME}. {', '.join(ROLES)}. {' '.join(INTRO)}"))
 
