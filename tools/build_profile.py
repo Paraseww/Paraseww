@@ -15,8 +15,8 @@ ASSETS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))
 NAME = "Parami Sewwandi"
 ROLES = ["Full-Stack Developer", "Mobile App Developer", "AI-Powered App Builder",
          "UI/UX Designer", "Open Source Contributor", "Real-World Problem Solver"]
-INTRO = ["If I can imagine it, I can build it.",
-         "I launch creative products for real-world problems, with quality first and a lot of passion."]
+INTRO = ["Turning ideas into reliable products.",
+         "I design and build web, mobile and AI applications that solve real-world problems, with a focus on quality."]
 TECH = [  # (group, colour, [(tool, x, y)], [links])
     ("Languages", CREAM, [("Python", 50, 112), ("Java", 105, 165), ("TypeScript", 45, 220), ("C#", 115, 272)], [(0, 1), (1, 2), (2, 3)]),
     ("Frontend", PINK, [("React", 250, 125), ("Next.js", 305, 190), ("Tailwind CSS", 237, 252)], [(0, 1), (1, 2), (2, 0)]),
@@ -50,7 +50,7 @@ css.append(f"@keyframes fade{{0%{{opacity:0}}{p * .12:.2f}%,{p * .85:.2f}%{{opac
 from cartoon import HEADING, HEADING_FONT  # noqa: E402
 NAME_FONT = HEADING_FONT if HEADING == "plain" else "TitanOne-Regular.ttf"
 SIGNATURE_FONT = "WindSong-Medium.ttf"  # the banner name, written as a signature
-STARS = [(60, 70), (135, 165), (190, 38), (250, 205), (770, 30), (850, 210), (955, 155)]  # all clear of the words
+STARS = [(60, 70), (135, 165), (190, 38), (770, 30), (955, 155)]  # all clear of the words
 # No background: the banner sits on GitHub's page, so its colours follow the theme.
 BANNER_THEMES = {
     "dark": dict(name="url(#cream)", role=CREAM, soft="#9198a1", gold="#ffd08a"),
@@ -63,8 +63,8 @@ for theme, th in BANNER_THEMES.items():
               + f'<path fill="{th["name"]}" d="{tp.path(NAME, 62, W / 2, 90, SIGNATURE_FONT, "c")}"/>'
               + "".join(f'<path class="r{i}" fill="{th["role"]}" d="{tp.path(role, 21, W / 2, 134, anchor="c", spacing=0.03)}"/>'
                         for i, role in enumerate(ROLES))
-              + f'<path fill="{th["soft"]}" d="{tp.path(INTRO[0], 15, W / 2, 170, anchor="c")}"/>'
-              + f'<path fill="{th["soft"]}" d="{tp.path(INTRO[1], 14, W / 2, 193, anchor="c")}"/>')
+              + f'<path fill="{th["role"]}" d="{tp.path(INTRO[0], 17, W / 2, 172, anchor="c")}"/>'
+              + f'<path fill="{th["soft"]}" d="{tp.path(INTRO[1], 14, W / 2, 198, anchor="c")}"/>')
     write(f"banner-{theme}.svg", svg(W, H, banner, "".join(css), f"{NAME}. {', '.join(ROLES)}. {' '.join(INTRO)}"))
 
 # Tech galaxy ----------------------------------------------------------------------

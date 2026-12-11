@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <img src="assets/banner-light.svg" alt="Parami Sewwandi. Full-Stack Developer, Mobile App Developer, AI-Powered App Builder, UI/UX Designer, Open Source Contributor, Real-World Problem Solver. If I can imagine it, I can build it. I launch creative products for real-world problems, with quality first and a lot of passion." width="100%">
+    <img src="assets/banner-light.svg" alt="Parami Sewwandi. Full-Stack Developer, Mobile App Developer, AI-Powered App Builder, UI/UX Designer, Open Source Contributor, Real-World Problem Solver. Turning ideas into reliable products. I design and build web, mobile and AI applications that solve real-world problems, with a focus on quality." width="100%">
   </picture>
 </p>
 
