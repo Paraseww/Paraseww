@@ -34,7 +34,7 @@ def sky_dots(w, h, n, seed, color=BLUE):
 
 
 def planet(cx, cy, r, base, shade, light, kind, face=True, uid="p"):
-    """Flat cartoon planet with ink outline, shadow, highlight and a surface style: ring, stripes, craters or land."""
+    """Flat cartoon planet with ink outline, shadow, highlight and a surface style: ring, stripes, craters, land or embers."""
     cid = f"{uid}c"
     out = [f'<defs><clipPath id="{cid}"><circle cx="{cx}" cy="{cy}" r="{r}"/></clipPath></defs>']
     ring = lambda sweep: "".join(  # noqa: E731
@@ -52,6 +52,10 @@ def planet(cx, cy, r, base, shade, light, kind, face=True, uid="p"):
     elif kind == "land":
         out.append(f'<path d="M{cx - r * .7} {cy - r * .2}q{r * .3} {-r * .5} {r * .6} {-r * .2}q{r * .2} {r * .3} {-r * .1} {r * .5}q{-r * .3} {r * .1} {-r * .5} {-r * .3}Z" fill="{shade}"/>'
                    f'<path d="M{cx + r * .1} {cy + r * .3}q{r * .4} {-r * .2} {r * .6} {r * .1}q{-r * .1} {r * .3} {-r * .4} {r * .2}Z" fill="{shade}"/>')
+    elif kind == "embers":  # small flames
+        for ox, oy, k in ((-.5, -.3, .42), (.1, -.5, .34), (.62, -.12, .42), (-.72, .3, .3)):
+            x, y, f = cx + ox * r, cy + oy * r, k * r
+            out.append(f'<path d="M{x:.1f} {y - f:.1f}q{f * .15:.1f} {f * .5:.1f} {f * .45:.1f} {f * .8:.1f}a{f * .47:.1f} {f * .47:.1f} 0 1 1 {-f * .9:.1f} 0q{f * .35:.1f} {-f * .3:.1f} {f * .45:.1f} {-f * .8:.1f}Z" fill="{shade}"/>')
     out.append(f'<circle cx="{cx + r * .4}" cy="{cy + r * .4}" r="{r}" fill="{INK}" opacity=".18"/></g>')
     out.append(f'<path d="M{cx - r * .62} {cy - r * .25}A{r * .7} {r * .7} 0 0 1 {cx - r * .2} {cy - r * .66}" stroke="{light}" stroke-width="{r * .12}" stroke-linecap="round" fill="none"/>')
     out.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{INK}" stroke-width="4"/>')

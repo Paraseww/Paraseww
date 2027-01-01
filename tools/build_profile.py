@@ -24,7 +24,8 @@ TECH = [  # (group, colour, [(tool, x, y)], [links])
     ("Mobile + Data", MINT, [("Flutter", 645, 118), ("Firebase", 695, 185), ("MongoDB", 660, 250)], [(0, 1), (1, 2)]),
     ("Cloud + DevOps", PEACH, [("AWS", 845, 100), ("GCP", 905, 145), ("Docker", 842, 192), ("Git", 912, 237), ("Linux", 850, 280)], [(0, 1), (1, 2), (2, 3), (3, 4)]),
 ]
-PROJECTS = [  # (file, name, short line, planet colours, surface)
+PROJECTS = [  # (file, name, short line, planet colours, surface), in the order the README shows them
+    ("bookhearth", "Bookhearth", "Books read aloud", ("#ff9d7e", "#e8764f", "#ffd9c9"), "embers"),
     ("prior", "Prior", "Task planner", ("#9ff0d1", "#6fd6b0", "#e2fff4"), "land"),
     ("gatherly", "Gatherly", "Campus events + AI", ("#ffd6a5", "#f2b77a", "#fff1dc"), "stripes"),
     ("tailor", "Tailor", "Tailoring e-commerce", ("#b9a7ff", "#8e7be6", "#e6deff"), "ring"),
@@ -32,7 +33,7 @@ PROJECTS = [  # (file, name, short line, planet colours, surface)
 ]
 
 # Project names on GitHub's light theme: the planet colours, deep enough to read on white.
-LIGHT_NAMES = {"prior": "#0b6848", "gatherly": "#984700", "tailor": "#4f43a0", "crafty-tote": "#a82c56"}
+LIGHT_NAMES = {"bookhearth": "#a93a18", "prior": "#0b6848", "gatherly": "#984700", "tailor": "#4f43a0", "crafty-tote": "#a82c56"}
 
 
 def write(name, content):
@@ -93,13 +94,38 @@ PLANET_LIFE = (".eye{{transform-box:fill-box;transform-origin:center;animation:b
                "@keyframes pop{{0%,3%{{opacity:0;transform:scale(0)}}8%{{opacity:1;transform:scale(1.2)}}16%{{opacity:1;transform:scale(1)}}22%,100%{{opacity:0;transform:scale(0)}}}}"
                "@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}")
 WIGGLE = "@keyframes act{0%,24%,100%{transform:rotate(0)}4%,12%{transform:rotate(-10deg)}8%,16%{transform:rotate(10deg)}20%{transform:rotate(-4deg)}}"
-ACTIONS = {
+ACTIONS = {  # DELAY is the planet's turn in the row
+    "bookhearth": "@keyframes act{0%,24%,100%{transform:rotate(0)}4%,12%,20%{transform:rotate(-5deg)}8%,16%{transform:rotate(5deg)}}"
+                  ".wave{opacity:0;animation:wave 8s ease-out DELAY infinite}.w2{animation-delay:calc(DELAY + .25s)}"
+                  "@keyframes wave{0%,2%{opacity:0}6%,16%{opacity:1}24%,100%{opacity:0}}",
     "prior": "@keyframes act{0%,24%,100%{transform:none}3%{transform:translateY(5px) scale(1.07,.93)}8%{transform:translateY(-20px) scale(.97,1.04)}13%{transform:translateY(4px) scale(1.05,.95)}18%{transform:translateY(-8px)}}",
-    "gatherly": ".eyer{animation:wink 8s linear 2s infinite}@keyframes wink{0%,4%,16%,100%{transform:scaleY(1)}6%,14%{transform:scaleY(.12)}}"
+    "gatherly": ".eyer{animation:wink 8s linear DELAY infinite}@keyframes wink{0%,4%,16%,100%{transform:scaleY(1)}6%,14%{transform:scaleY(.12)}}"
                 "@keyframes act{0%,22%,100%{transform:rotate(0)}6%,14%{transform:rotate(9deg)}}",
-    "tailor": ".ring{transform-origin:125px 95px;animation:ring 8s ease-in-out 4s infinite}@keyframes ring{0%,24%,100%{transform:rotate(0)}6%{transform:rotate(22deg)}13%{transform:rotate(-12deg)}19%{transform:rotate(6deg)}}",
+    "tailor": ".ring{transform-origin:125px 95px;animation:ring 8s ease-in-out DELAY infinite}@keyframes ring{0%,24%,100%{transform:rotate(0)}6%{transform:rotate(22deg)}13%{transform:rotate(-12deg)}19%{transform:rotate(6deg)}}",
     "crafty-tote": WIGGLE,
 }
+
+
+def listener(cx, cy, r):
+    """What Bookhearth's planet wears and holds: headphones, an open book, and the sound beside them."""
+    ink = f'stroke="{INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"'
+    band = f"M{cx - r - 3} {cy - 4}A{r + 3} {r + 5} 0 0 1 {cx + r + 3} {cy - 4}"
+    out = [f'<path d="{band}" fill="none" stroke="{INK}" stroke-width="13"/><path d="{band}" fill="none" stroke="{CREAM}" stroke-width="6"/>']
+    for side in (-1, 1):
+        x = cx + side * (r + 3)
+        out.append(f'<rect x="{x - 8}" y="{cy - 15}" width="16" height="32" rx="8" fill="{CREAM}" {ink}/>')
+        for n, (gap, h) in enumerate(((17, 9), (26, 15))):
+            out.append(f'<path class="wave w{n + 1}" d="M{x + side * gap} {cy + 1 - h}q{side * h * .6:.1f} {h} 0 {2 * h}" fill="none" '
+                       f'stroke="{PEACH_DEEP}" stroke-width="4" stroke-linecap="round"/>')
+    y = cy + r * .56
+    for side in (-1, 1):
+        out.append(f'<path d="M{cx} {y + 6}q{side * 16} -12 {side * 37} -5v28q{side * -21} -7 {side * -37} 5Z" fill="{CREAM}" {ink}/>')
+        for dy in (9, 16):
+            out.append(f'<path d="M{cx + side * 9} {y + dy - 2}q{side * 9} -5 {side * 19} -4" fill="none" stroke="#c9a877" stroke-width="2.5" stroke-linecap="round"/>')
+    return "".join(out)
+
+
+PEACH_DEEP = "#e8964a"  # reads on GitHub's dark and light pages
 
 # Project planets: one image per project (each is its own link), dark and light text.
 for i, (slug, name, line, (base, shade, light), kind) in enumerate(PROJECTS):
@@ -110,10 +136,11 @@ for i, (slug, name, line, (base, shade, light), kind) in enumerate(PROJECTS):
         name_svg = (f'<path d="{nd}" fill="{title_col}"/>' if HEADING == "plain" else
                     f'<path d="{nd}" fill="{INK}" stroke="{INK}" stroke-width="5" stroke-linejoin="round" transform="translate(0 2)"/>'
                     f'<path d="{nd}" fill="none" stroke="{INK}" stroke-width="5" stroke-linejoin="round"/><path d="{nd}" fill="{base}"/>')
-        b = (f'<g class="fl"><g class="act">{planet(PW / 2, 95, 50, base, shade, light, kind, uid=f"pp{i}")}</g>{sparkle(PW / 2 + 60, 48, 11, PEACH, "pop")}</g>{name_svg}'
+        b = (f'<g class="fl"><g class="act">{planet(PW / 2, 95, 50, base, shade, light, kind, uid=f"pp{i}")}{listener(PW / 2, 95, 50) if slug == "bookhearth" else ""}</g>{sparkle(PW / 2 + 60, 48, 11, PEACH, "pop")}</g>{name_svg}'
              f'<path fill="{sub}" d="{tp.path(line, 14, PW / 2, 214, anchor="c")}"/>')
         c = f".fl{{animation:bob {3.2 + i * .4:.1f}s ease-in-out {i * .3:.1f}s infinite}}@keyframes bob{{0%,100%{{translate:0 0}}50%{{translate:0 -8px}}}}"
-        c += PLANET_LIFE.format(delay=i * 2, blink=0.7 + i * 0.9) + ACTIONS[slug]
+        delay = round(i * 8 / len(PROJECTS), 1)  # one planet at a time within the 8 s loop
+        c += PLANET_LIFE.format(delay=delay, blink=0.7 + i * 0.9) + ACTIONS[slug].replace("DELAY", f"{delay}s")
         write(f"planet-{slug}-{theme}.svg", svg(PW, PH, b, c, f"{name}: {line}"))
 
 # Contact stickers -------------------------------------------------------------------
