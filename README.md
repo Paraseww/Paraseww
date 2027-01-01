@@ -12,13 +12,13 @@
   </picture>
 </p>
 
-<!-- The spacer (hspace on both sides) holds the row open, so GitHub gives it a scrollbar. Add 128 to hspace for each new planet. -->
+<!-- The spacer (hspace on both sides) holds the row open, so GitHub gives it a scrollbar. Add 92 to hspace for each new planet. -->
 <table><tr><td nowrap align="center">
-  <a href="https://github.com/Paraseww/Bookhearth" title="Open Bookhearth: books read aloud"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/planet-bookhearth-dark.svg"><img src="assets/planet-bookhearth-light.svg" alt="Bookhearth: books read aloud" title="Open Bookhearth: books read aloud" width="250"></picture></a>
-  <a href="https://github.com/Paraseww/Prior" title="Open Prior: task planner"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/planet-prior-dark.svg"><img src="assets/planet-prior-light.svg" alt="Prior: task planner" title="Open Prior: task planner" width="250"></picture></a>
-  <a href="https://github.com/Paraseww/Gatherly-App" title="Open Gatherly: campus events + AI"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/planet-gatherly-dark.svg"><img src="assets/planet-gatherly-light.svg" alt="Gatherly: campus events with AI" title="Open Gatherly: campus events + AI" width="250"></picture></a>
-  <a href="https://github.com/Paraseww/Tailor" title="Open Tailor: tailoring e-commerce"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/planet-tailor-dark.svg"><img src="assets/planet-tailor-light.svg" alt="Tailor: tailoring e-commerce" title="Open Tailor: tailoring e-commerce" width="250"></picture></a>
-  <a href="https://github.com/Paraseww/Crafty-Tote-Store" title="Open Crafty Tote: tote bag designer"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/planet-crafty-tote-dark.svg"><img src="assets/planet-crafty-tote-light.svg" alt="Crafty Tote Store: tote bag designer" title="Open Crafty Tote: tote bag designer" width="250"></picture></a><br><img src="assets/spacer.svg" alt="" width="1" height="1" hspace="640">
+  <a href="https://github.com/Paraseww/Bookhearth" title="Open Bookhearth: books read aloud"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/planet-bookhearth-dark.svg"><img src="assets/planet-bookhearth-light.svg" alt="Bookhearth: books read aloud" title="Open Bookhearth: books read aloud" width="180"></picture></a>
+  <a href="https://github.com/Paraseww/Prior" title="Open Prior: task planner"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/planet-prior-dark.svg"><img src="assets/planet-prior-light.svg" alt="Prior: task planner" title="Open Prior: task planner" width="180"></picture></a>
+  <a href="https://github.com/Paraseww/Gatherly-App" title="Open Gatherly: campus events + AI"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/planet-gatherly-dark.svg"><img src="assets/planet-gatherly-light.svg" alt="Gatherly: campus events with AI" title="Open Gatherly: campus events + AI" width="180"></picture></a>
+  <a href="https://github.com/Paraseww/Tailor" title="Open Tailor: tailoring e-commerce"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/planet-tailor-dark.svg"><img src="assets/planet-tailor-light.svg" alt="Tailor: tailoring e-commerce" title="Open Tailor: tailoring e-commerce" width="180"></picture></a>
+  <a href="https://github.com/Paraseww/Crafty-Tote-Store" title="Open Crafty Tote: tote bag designer"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/planet-crafty-tote-dark.svg"><img src="assets/planet-crafty-tote-light.svg" alt="Crafty Tote Store: tote bag designer" title="Open Crafty Tote: tote bag designer" width="180"></picture></a><br><img src="assets/spacer.svg" alt="" width="1" height="1" hspace="461">
 </td></tr></table>
 
 <p align="center">
