@@ -38,7 +38,7 @@ def planet(cx, cy, r, base, shade, light, kind, face=True, uid="p"):
     cid = f"{uid}c"
     out = [f'<defs><clipPath id="{cid}"><circle cx="{cx}" cy="{cy}" r="{r}"/></clipPath></defs>']
     ring = lambda sweep: "".join(  # noqa: E731
-        f'<path d="M{cx - r * 1.75} {cy}A{r * 1.75} {r * .42} 0 0 {sweep} {cx + r * 1.75} {cy}" transform="rotate(-14 {cx} {cy})" '
+        f'<path d="M{cx - r * 1.75} {cy + r * .12}A{r * 1.75} {r * .42} 0 0 {sweep} {cx + r * 1.75} {cy + r * .12}" transform="rotate(-14 {cx} {cy + r * .12})" '
         f'fill="none" stroke="{col}" stroke-width="{w}"/>' for col, w in ((INK, r * .32 + 5), (PEACH, r * .32)))
     if kind == "ring":
         out.append(f'<g class="ring">{ring(1)}</g>')
